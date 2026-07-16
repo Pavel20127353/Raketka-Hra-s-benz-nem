@@ -24,6 +24,7 @@ public class Raketa extends Actor
        {
          getWorld().removeObject(oil);
          Body++;
+         
          TimeBar bar = getWorld().getObjects(TimeBar.class).get(0);
          bar.addFuel();
        } 

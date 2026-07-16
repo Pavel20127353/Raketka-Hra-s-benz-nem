@@ -15,11 +15,20 @@ public class TimeBar extends Actor
     {
         timer++;
 
-        
+        // Aktualizace každých 5 snímků
         if(timer >= 5)
         {
             timer = 0;
-            currentHeight--;
+
+            // Dvojnásobná spotřeba při boostu (mezerník)
+            if(Greenfoot.isKeyDown("space"))
+            {
+                currentHeight -= 2;
+            }
+            else
+            {
+                currentHeight--;
+            }
 
             if(currentHeight < 0)
             {
@@ -30,9 +39,12 @@ public class TimeBar extends Actor
 
             if(currentHeight == 0)
             {
-                getWorld().showText("KONEC HRY",
-                        getWorld().getWidth()/2,
-                        getWorld().getHeight()/2);
+                getWorld().showText(
+                    "KONEC HRY",
+                    getWorld().getWidth() / 2,
+                    getWorld().getHeight() / 2
+                );
+
                 Greenfoot.stop();
             }
         }
@@ -60,7 +72,19 @@ public class TimeBar extends Actor
         image.fill();
 
         
-        image.setColor(Color.GREEN);
+        if(currentHeight > maxHeight / 2)
+        {
+            image.setColor(Color.GREEN);
+        }
+        else if(currentHeight > maxHeight / 4)
+        {
+            image.setColor(Color.YELLOW);
+        }
+        else
+        {
+            image.setColor(Color.RED);
+        }
+
         image.fillRect(0, maxHeight - currentHeight, 25, currentHeight);
 
         

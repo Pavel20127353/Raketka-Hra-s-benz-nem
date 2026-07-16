@@ -11,13 +11,15 @@ public class HraciPole extends World
         super(1200, 600, 1); 
         addObject(new Raketa(), 600, 300);
         addObject(new TimeBar(), getWidth() - 15, getHeight() / 2);
+        addObject(new Raketa2(),700, 500);
+    
     }
     
     public void act()
     {
-        if(getObjects(Oil.class).size() < 4)
+        if(getObjects(Oil.class).size() < 6)
         {
-          if(Greenfoot.getRandomNumber(300) == 0)
+          if(Greenfoot.getRandomNumber(250) == 0)
           {
           int x = Greenfoot.getRandomNumber(getWidth() - 100) + 50;
           int y = Greenfoot.getRandomNumber(getHeight() - 100) + 50;
