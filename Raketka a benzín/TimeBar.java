@@ -26,17 +26,17 @@ public class TimeBar extends Actor
                 currentHeight -= 2;
             }
             else
-            {
+            {       
                 currentHeight--;
             }
-
+            
             if(currentHeight < 0)
             {
                 currentHeight = 0;
             }
 
             updateImage();
-
+            
             if(currentHeight == 0)
             {
                 getWorld().showText(
